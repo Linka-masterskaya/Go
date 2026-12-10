@@ -1,4 +1,4 @@
-.PHONY: build run run-local test test-e2e lint oapi ts-types mock dev-up dev-down dev-reset migrate migrate-down
+.PHONY: build run run-local test test-e2e lint oapi ts-types mock dev-up dev-down dev-reset migrate migrate-down migrate-reset migrate-embed
 
 # ── Environment ──────────────────────────────────────────────────────────────
 # Load variables from .env file (if exists) and export them for subprocesses
@@ -53,29 +53,24 @@ mock:
 dev-up:
 	docker compose -f compose.dev.yaml up -d
 
-dev-full-up:
-	docker compose -f docker-compose.yml up -d
-
 dev-down:
-	docker compose -f compose.dev.yaml -f docker-compose.yml down
+	docker compose -f compose.dev.yaml down
 
 dev-reset:
 	docker compose -f compose.dev.yaml down -v
 	docker compose -f compose.dev.yaml up -d
 
-dev-full-reset:
-	docker compose -f docker-compose.yml down -v
-	docker compose -f docker-compose.yml up -d	
-
 # ── Migrations (goose) ───────────────────────────────────────────────────────
+# Same runner as deploy: goose CLI without WithAllowMissing fails on
+# out-of-order migrations already merged to main.
 migrate:
-	goose -dir migrations postgres "$(MIGRATE_DB_URL)" up
+	go run ./cmd/migrate
 
 migrate-down:
-	goose -dir migrations postgres "$(MIGRATE_DB_URL)" down
+	goose -dir migrations postgres "$(DB_MIGRATE_URL)" down
 
 migrate-reset:
-	goose -dir migrations postgres "$(MIGRATE_DB_URL)" down-to 0
+	goose -dir migrations postgres "$(DB_MIGRATE_URL)" down-to 0
 
 migration-generate:
 	@if [ -z "$(NAME)" ]; then \
@@ -98,5 +93,4 @@ migration-help:
 	@echo "*  make migrate                          Apply all new migrations"
 	@echo "*  make migrate-down                     Roll back the last migration"
 
-migrate-embed:
-	go run ./cmd/migrate
+migrate-embed: migrate

@@ -265,6 +265,8 @@ if values.get("APP_ENV", "").strip().casefold() != "prod":
 
 required_keys = (
     "CONFIG_PATH",
+    "APP_FRONTEND_URL",
+    "CORS_ALLOW_ORIGINS",
     "DB_URL",
     "POSTGRES_USER",
     "POSTGRES_PASSWORD",
