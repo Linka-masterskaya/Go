@@ -7,7 +7,11 @@
     header -Server
 
     handle /api/* {
-        reverse_proxy zip-backend:8080
+        # The backend trusts X-Real-IP from this proxy for rate limits.
+        # Overwrite it so clients cannot pass their own value through.
+        reverse_proxy zip-backend:8080 {
+            header_up X-Real-IP {remote_host}
+        }
     }
 
     handle /linka-media/* {

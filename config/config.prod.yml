@@ -7,9 +7,15 @@ app:
   frontend_url: ""
   migrations_dir: "./migrations"
   docs_enabled: true
+  # Caddy reaches the backend over the Docker network linka-net, whose
+  # subnet Docker picks from its default pools (172.16.0.0/12, then
+  # 192.168.0.0/16). Port 8080 is not published, so only containers on
+  # that network can hit these entries.
   trusted_proxies:
     - "127.0.0.1"
     - "10.0.0.0/8"
+    - "172.16.0.0/12"
+    - "192.168.0.0/16"
 
 server:
   metrics_port: "9091"
