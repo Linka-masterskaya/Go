@@ -16,6 +16,8 @@ import (
 func setValidProductionEnv(t *testing.T) {
 	t.Helper()
 	t.Setenv("APP_ENV", "prod")
+	t.Setenv("APP_FRONTEND_URL", "https://example.com")
+	t.Setenv("CORS_ALLOW_ORIGINS", "https://example.com")
 	t.Setenv("DB_URL", fmt.Sprintf(
 		"postgres://prod-user:%s@postgres:5432/linka?sslmode=require",
 		testCredential("database"),

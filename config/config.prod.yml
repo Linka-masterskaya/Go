@@ -1,8 +1,10 @@
 app:
   env: prod
   port: "8080"
-  public_url: "https://linka.rassokha.pro"
-  frontend_url: "https://linka.rassokha.pro"
+  # Domain-specific values come from the deploy environment
+  # (APP_FRONTEND_URL, CORS_ALLOW_ORIGINS, YANDEX_REDIRECT_URL).
+  public_url: ""
+  frontend_url: ""
   migrations_dir: "./migrations"
   docs_enabled: true
   trusted_proxies:
@@ -98,7 +100,7 @@ crypto:
 yandex:
   client_id: ""
   client_secret: ""
-  redirect_url: "https://linka.rassokha.pro/api/v1/auth/yandex/callback"
+  redirect_url: ""
 
 openai:
   api_key: ""
@@ -166,8 +168,7 @@ rate_limit:
     window: 1h
 
 cors:
-  allow_origins:
-    - "https://linka.rassokha.pro"
+  allow_origins: []
   allow_methods:
     - "GET"
     - "POST"
