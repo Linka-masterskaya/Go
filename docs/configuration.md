@@ -26,7 +26,7 @@
 |---|---|---|---|
 | `app.env` (`APP_ENV`) | да | `dev` | `prod` включает строгие проверки и JSON-логи |
 | `app.port` | | 8080 | Порт API |
-| `app.frontend_url` (`APP_FRONTEND_URL`) | да | `http://localhost:5173` | Адрес фронтенда для ссылок в письмах и редиректа после входа через Яндекс |
+| `app.frontend_url` (`APP_FRONTEND_URL`) | да | `http://localhost:5173` | Адрес фронтенда для ссылок в письмах и редиректа после входа через Яндекс. В `config.prod.yml` пусто, значит в проде переменная обязательна (как и `CORS_ALLOW_ORIGINS`) |
 | `app.trusted_proxies` | | `[]` | Прокси, которым верим в `X-Forwarded-For` при подсчёте rate limit. См. [limitations.md](limitations.md#rate-limit-за-caddy) |
 | `app.docs_enabled` | | `false` | Отдавать документацию API на `/api/v1/docs` |
 | `db.url` (`DB_URL`) | да | | PostgreSQL |

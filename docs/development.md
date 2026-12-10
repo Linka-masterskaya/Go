@@ -39,14 +39,10 @@ API: `http://localhost:8080/api/v1`. Документация API, если вк
 make dev-up      # только инфраструктура
 make dev-down    # остановить
 make dev-reset   # остановить и удалить данные
-make migrate-embed   # применить миграции
+make migrate     # применить миграции (тот же раннер, что в деплое)
+make migrate-down    # откатить последнюю миграцию (нужен goose CLI)
 ```
 
-Не используйте `make migrate`, `make migrate-down` и `make migrate-reset`:
-они ждут переменную `MIGRATE_DB_URL`, которой нет в `.env.example` (там
-`DB_MIGRATE_URL`). Используйте `make migrate-embed`.
-
-`docker-compose.yml` в корне устарел и для локальной разработки не нужен.
 Рабочая схема — `compose.dev.yaml` и сервер через `go run`.
 
 `make run` без `run-local` берёт `SMTP_HOST=mailpit` из `.env`, а такое имя

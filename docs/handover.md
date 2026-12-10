@@ -39,10 +39,10 @@ OpenAI не нужен: интеграция не реализована.
 
 ## Что поменять при переезде
 
-- В `config/config.prod.yml` прописан текущий домен в `app.public_url`,
-  `app.frontend_url`, `yandex.redirect_url` и `cors.allow_origins`. Заменить на
-  домен заказчика или задавать через переменные окружения (`APP_FRONTEND_URL`,
-  `YANDEX_REDIRECT_URL`, `CORS_ALLOW_ORIGINS`).
+- Домен в коде не прописан. Задать в GitHub vars `CADDY_DOMAIN_NAME`,
+  `APP_FRONTEND_URL`, `CORS_ALLOW_ORIGINS`, `YANDEX_REDIRECT_URL` и
+  `GRAFANA_ROOT_URL`. Без `APP_FRONTEND_URL` и `CORS_ALLOW_ORIGINS` деплой
+  остановится на проверке окружения.
 - `CODEOWNERS` указывает на аккаунт ревьюера исполнителя. Заменить на команду
   заказчика.
 - Сгенерировать новые секреты (`JWT_SECRET`, `CRYPTO_AES_KEY`,
